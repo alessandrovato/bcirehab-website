@@ -79,9 +79,9 @@
   .news-item{display:grid;grid-template-columns:150px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;align-items:start}
   .news-item time{font-size:.85rem;font-weight:600;color:var(--stone);padding-top:2px}
   .news-item p{margin:0}
-  .news-side{display:flex;flex-direction:column;gap:10px}
-  .news-thumb{width:130px;height:auto;max-height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff}
-  @media (max-width:600px){.news-item{grid-template-columns:1fr;gap:8px}.news-side{flex-direction:row;align-items:center}.news-thumb{width:90px}}
+  .news-item:has(.news-thumb){grid-template-columns:150px 1fr 130px}
+  .news-thumb{width:130px;height:auto;max-height:110px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff;align-self:center;justify-self:end}
+  @media (max-width:600px){.news-item,.news-item:has(.news-thumb){grid-template-columns:1fr 90px;gap:4px 14px}.news-item time{grid-column:1 / -1}.news-thumb{width:90px;max-height:90px}}
 
   /* people */
   .pi{display:grid;grid-template-columns:240px 1fr;gap:36px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:36px}
@@ -204,19 +204,19 @@
     </div>
     <div class="timeline">
       <div class="year">2025</div>
-      <div class="news-item"><div class="news-side"><time>August 12, 2025</time><img class="news-thumb" src="images/news-2025-08-12.jpg" alt="Clinical Neurophysiology journal cover" loading="lazy"></div><p>New publication in <em>Clinical Neurophysiology</em>: “<a href="https://www.sciencedirect.com/science/article/pii/S1388245725008259" target="_blank" rel="noopener">Motor imagery of usual walking and obstacle negotiation in early-stage Parkinson’s disease: An electroencephalographic study</a>.”</p></div>
+      <div class="news-item"><time>August 12, 2025</time><p>New publication in <em>Clinical Neurophysiology</em>: “<a href="https://www.sciencedirect.com/science/article/pii/S1388245725008259" target="_blank" rel="noopener">Motor imagery of usual walking and obstacle negotiation in early-stage Parkinson’s disease: An electroencephalographic study</a>.”</p><img class="news-thumb" src="images/news-2025-08-12.jpg" alt="Clinical Neurophysiology journal cover" loading="lazy"></div>
 
       <div class="year">2024</div>
-      <div class="news-item"><div class="news-side"><time>September 1, 2024</time><img class="news-thumb" src="images/news-2024-09-01.jpg" alt="Catholic University Engineer magazine, Fall 2024" loading="lazy"></div><p>The BCIRehab Lab is featured in the <a href="https://acrobat.adobe.com/id/urn:aaid:sc:va6c2:49fdbc35-2794-429a-af69-97b82a54a5de" target="_blank" rel="noopener">CUA Engineering Magazine (Fall 2024)</a>.</p></div>
-      <div class="news-item"><div class="news-side"><time>April 24, 2024</time><img class="news-thumb" src="images/news-2024-04-24.jpg" alt="Burns Junior Faculty Fellowship award" loading="lazy"></div><p>Alessandro Vato is selected as a recipient of the 2024 Burns Junior Faculty Fellowship.</p></div>
-      <div class="news-item"><div class="news-side"><time>April 17, 2024</time><img class="news-thumb" src="images/news-2024-04-17.jpg" alt="Research University Day 2024 award" loading="lazy"></div><p>Best Undergraduate Oral Presentation at Research University Day 2024 (<a href="https://vimeo.com/935876702" target="_blank" rel="noopener">video</a>), and the poster “<a href="https://research-day.catholic.edu/browse/2024/view.html?036" target="_blank" rel="noopener">Spinal Suspension System for Prosthetic Arm</a>.”</p></div>
-      <div class="news-item"><div class="news-side"><time>April 11, 2024</time><img class="news-thumb" src="images/news-2024-04-11.jpg" alt="BCIRehab Lab members at the first lab meeting" loading="lazy"></div><p>First Lab Meeting at the BCIRehab Lab.</p></div>
-      <div class="news-item"><div class="news-side"><time>March 25, 2024</time><img class="news-thumb" src="images/news-2024-03-25.jpg" alt="Sapienza University of Rome" loading="lazy"></div><p>Elena Mongiardini joins the BCIRehab Lab as a visiting scholar.</p></div>
-      <div class="news-item"><div class="news-side"><time>January 8, 2024</time><img class="news-thumb" src="images/news-2024-01-08.jpg" alt="Brain-Computer Interface for Neurorehabilitation course" loading="lazy"></div><p>New course “Brain-Computer Interface for Rehabilitation” offered in the <a href="https://engineering.catholic.edu/biomedical/courses-offered/index.html" target="_blank" rel="noopener">CUA Biomedical Engineering curriculum</a>.</p></div>
+      <div class="news-item"><time>September 1, 2024</time><p>The BCIRehab Lab is featured in the <a href="https://acrobat.adobe.com/id/urn:aaid:sc:va6c2:49fdbc35-2794-429a-af69-97b82a54a5de" target="_blank" rel="noopener">CUA Engineering Magazine (Fall 2024)</a>.</p><img class="news-thumb" src="images/news-2024-09-01.jpg" alt="Catholic University Engineer magazine, Fall 2024" loading="lazy"></div>
+      <div class="news-item"><time>April 24, 2024</time><p>Alessandro Vato is selected as a recipient of the 2024 Burns Junior Faculty Fellowship.</p><img class="news-thumb" src="images/news-2024-04-24.jpg" alt="Burns Junior Faculty Fellowship award" loading="lazy"></div>
+      <div class="news-item"><time>April 17, 2024</time><p>Best Undergraduate Oral Presentation at Research University Day 2024 (<a href="https://vimeo.com/935876702" target="_blank" rel="noopener">video</a>), and the poster “<a href="https://research-day.catholic.edu/browse/2024/view.html?036" target="_blank" rel="noopener">Spinal Suspension System for Prosthetic Arm</a>.”</p><img class="news-thumb" src="images/news-2024-04-17.jpg" alt="Research University Day 2024 award" loading="lazy"></div>
+      <div class="news-item"><time>April 11, 2024</time><p>First Lab Meeting at the BCIRehab Lab.</p><img class="news-thumb" src="images/news-2024-04-11.jpg" alt="BCIRehab Lab members at the first lab meeting" loading="lazy"></div>
+      <div class="news-item"><time>March 25, 2024</time><p>Elena Mongiardini joins the BCIRehab Lab as a visiting scholar.</p><img class="news-thumb" src="images/news-2024-03-25.jpg" alt="Sapienza University of Rome" loading="lazy"></div>
+      <div class="news-item"><time>January 8, 2024</time><p>New course “Brain-Computer Interface for Rehabilitation” offered in the <a href="https://engineering.catholic.edu/biomedical/courses-offered/index.html" target="_blank" rel="noopener">CUA Biomedical Engineering curriculum</a>.</p><img class="news-thumb" src="images/news-2024-01-08.jpg" alt="Brain-Computer Interface for Neurorehabilitation course" loading="lazy"></div>
 
       <div class="year">2023</div>
-      <div class="news-item"><div class="news-side"><time>August 29, 2023</time><img class="news-thumb" src="images/news-2023-08-29.jpg" alt="The Catholic University of America" loading="lazy"></div><p>New course “Junior Biomedical Design” offered in the CUA BE curriculum.</p></div>
-      <div class="news-item"><div class="news-side"><time>August 20, 2023</time><img class="news-thumb" src="images/news-2023-08-20.jpg" alt="Alessandro Vato" loading="lazy"></div><p>Alessandro Vato is appointed Associate Professor in the Department of Biomedical Engineering at CUA.</p></div>
+      <div class="news-item"><time>August 29, 2023</time><p>New course “Junior Biomedical Design” offered in the CUA BE curriculum.</p><img class="news-thumb" src="images/news-2023-08-29.jpg" alt="The Catholic University of America" loading="lazy"></div>
+      <div class="news-item"><time>August 20, 2023</time><p>Alessandro Vato is appointed Associate Professor in the Department of Biomedical Engineering at CUA.</p><img class="news-thumb" src="images/news-2023-08-20.jpg" alt="Alessandro Vato" loading="lazy"></div>
     </div>
   </div>
 </section>
