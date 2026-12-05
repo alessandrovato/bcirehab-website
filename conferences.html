@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conference Papers &amp; Abstracts · BCIRehab Lab · CUA</title>
+<meta name="description" content="Peer-reviewed conference papers and conference abstracts by Alessandro Vato and the BCIRehab Lab, The Catholic University of America.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213d; --ink-2:#3c4a66; --muted:#6b7488;
+    --blue:#1f4e8c; --blue-deep:#0f2c55; --stone:#b9874f; --stone-soft:#f4ece1;
+    --paper:#fbfaf7; --line:#e4e0d8; --card:#ffffff;
+    --radius:14px; --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+  a{color:var(--blue)}
+  a:hover{color:var(--blue-deep)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .5em}
+  h2{font-size:2rem}
+  h3{font-size:1.2rem}
+  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:600;color:var(--stone)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(15,44,85,.96);backdrop-filter:blur(6px)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.02em}
+  .brand-logo{height:34px;width:auto}
+  @media (max-width:420px){.brand-logo{height:26px}}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--stone);display:grid;place-items:center;font-family:Fraunces,serif;font-size:15px}
+  .nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+  .nav a.l{color:#dfe7f3;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.93rem}
+  .nav a.l:hover{background:rgba(255,255,255,.1);color:#fff}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+  @media (max-width:860px){
+    .menu-btn{display:block}
+    .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--blue-deep);padding:8px 16px 16px}
+    .nav ul.open{display:flex}
+  }
+
+  /* hero */
+  .hero{position:relative;color:#fff;background:var(--blue-deep);overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.75}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,44,85,.88) 0%,rgba(15,44,85,.55) 50%,rgba(15,44,85,.1) 100%)}
+  .hero .wrap{position:relative;z-index:1;padding-top:110px;padding-bottom:110px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);max-width:15ch}
+  .hero p.lead{font-size:1.2rem;max-width:52ch;color:#dbe4f1}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem}
+  .btn.primary{background:var(--stone);color:#fff}
+  .btn.primary:hover{background:#a3743f;color:#fff}
+  .btn.ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+  .btn.ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+
+  section{padding:88px 0}
+  section.alt{background:var(--stone-soft)}
+  .section-head{margin-bottom:36px;max-width:720px}
+  .section-head p{color:var(--ink-2)}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .about-grid img{border-radius:var(--radius);box-shadow:0 20px 40px -20px rgba(20,33,61,.4);aspect-ratio:4/3;object-fit:cover;width:100%}
+  .about-grid p{color:var(--ink-2)}
+  .pullquote{border-left:3px solid var(--stone);padding-left:18px;font-family:Fraunces,serif;font-size:1.15rem;color:var(--ink)}
+  .featured{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .featured h3{font-size:1.05rem;margin-top:6px}
+  .featured .authors{font-size:.88rem;color:var(--muted);margin:.3em 0}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+  /* news */
+  .timeline{display:grid;gap:14px}
+  .year{font-family:Fraunces,serif;font-size:1.4rem;color:var(--blue);margin:20px 0 4px}
+  .news-item{display:grid;grid-template-columns:150px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;align-items:start}
+  .news-item time{font-size:.85rem;font-weight:600;color:var(--stone);padding-top:2px}
+  .news-item p{margin:0}
+  @media (max-width:600px){.news-item{grid-template-columns:1fr;gap:4px}}
+
+  /* people */
+  .pi{display:grid;grid-template-columns:240px 1fr;gap:36px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:36px}
+  .pi img{border-radius:12px;aspect-ratio:1/1;object-fit:cover;width:100%}
+  .pi .role{color:var(--stone);font-weight:600;font-size:.9rem;margin-bottom:10px}
+  @media (max-width:700px){.pi{grid-template-columns:1fr}.pi img{max-width:220px}}
+  .group-title{font-size:1rem;font-family:Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:30px 0 14px}
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+  .person{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .person .ph{height:300px;overflow:hidden;background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;font-family:Fraunces,serif;font-size:3rem}
+  .person .ph img{width:100%;height:100%;object-fit:cover}
+  .person .body{padding:18px 20px 22px}
+  .person h3{font-size:1.1rem;margin-bottom:2px}
+  .person .role{color:var(--stone);font-size:.85rem;font-weight:600;margin-bottom:8px}
+  .person p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+  .group-photo{width:100%;max-height:520px;object-fit:cover;border-radius:var(--radius);margin-bottom:36px;box-shadow:0 20px 40px -24px rgba(20,33,61,.45)}
+  .person .ph img{object-position:center top}
+  /* publications */
+  .pub-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .pub-tools input{flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  .pubs{list-style:none;padding:0;margin:0;counter-reset:pub}
+  .pubs li{counter-increment:pub;position:relative;padding:14px 0 14px 56px;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--ink-2)}
+  .pubs li::before{content:counter(pub);position:absolute;left:0;top:14px;width:38px;text-align:right;font-family:Fraunces,serif;color:var(--stone);font-weight:600}
+  .pubs .t{color:var(--ink);font-weight:600}
+  .pubs .y{display:inline-block;background:var(--stone-soft);color:var(--ink);border-radius:6px;padding:0 6px;font-size:.8rem;font-weight:600;margin-right:6px}
+  .pubs mark{background:none;color:var(--ink);font-weight:600}
+  .more-link{margin-top:20px;font-size:.92rem}
+
+  /* resources */
+  .talks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+  .talk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s}
+  a.talk:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(20,33,61,.45)}
+  .talk .thumb{aspect-ratio:16/9;background:#0f2c55 center/cover no-repeat;position:relative}
+  .talk .thumb::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:28px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .talk .thumb.none::after{content:"🎙";}
+  .talk .body{padding:16px 18px}
+  .talk .meta{font-size:.82rem;color:var(--stone);font-weight:600}
+  .talk h3{font-size:1rem;margin:4px 0 0}
+  .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:20px}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .tool p{color:var(--ink-2);font-size:.94rem;margin:0 0 10px}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .contact-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .contact-card dl{margin:0;display:grid;grid-template-columns:90px 1fr;gap:10px 14px}
+  .contact-card dt{font-weight:600;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+  .contact-card dd{margin:0}
+  .map{border:0;width:100%;height:100%;min-height:300px;border-radius:var(--radius)}
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+
+  footer{background:var(--blue-deep);color:#c9d4e6;padding:48px 0 30px;font-size:.92rem}
+  footer .cua-logo{display:inline-block;margin-bottom:22px}
+  footer .cua-logo img{height:30px;width:auto;max-width:100%}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:32px}
+  footer h4{color:#fff;font-family:Fraunces,serif;font-weight:600;margin:0 0 10px;font-size:1.05rem}
+  footer a{color:#e7edf7;text-decoration:none}
+  footer a:hover{text-decoration:underline;color:#fff}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+  footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:18px;font-size:.82rem;color:#8fa0bd}
+  @media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+
+  .page-hero{background:var(--blue-deep);color:#fff;padding:64px 0 48px}
+  .page-hero h1{font-size:clamp(2rem,4.5vw,2.8rem);margin-bottom:.3em}
+  .page-hero p{color:#dbe4f1;max-width:60ch;margin:0}
+  .page-hero a{color:#fff}
+  .back{display:inline-block;margin-bottom:18px;color:#dfe7f3;text-decoration:none;font-size:.9rem}
+  .back:hover{color:#fff}
+  .jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .jump a{color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:.88rem}
+  .jump a:hover{background:rgba(255,255,255,.1)}
+  .pubs .venue{display:block;font-size:.88rem;color:var(--muted);margin-top:2px}
+  .count{color:var(--muted);font-size:.95rem;font-family:Inter,sans-serif;font-weight:500}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BCIRehab Lab home"><img class="brand-logo" src="images/logo.png" alt="BCIRehab Lab logo"><span>BCIRehab Lab</span></a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <ul id="menu">
+      <li><a class="l" href="index.html#about">About</a></li>
+      <li><a class="l" href="index.html#news">News</a></li>
+      <li><a class="l" href="index.html#team">Team</a></li>
+      <li><a class="l" href="index.html#publications">Publications</a></li>
+      <li><a class="l" href="index.html#resources">Resources</a></li>
+      <li><a class="l" href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="wrap">
+    <a class="back" href="index.html#publications">← Back to publications</a>
+    <div class="eyebrow">Publications</div>
+    <h1>Conference papers &amp; abstracts</h1>
+    <p>Peer-reviewed conference proceedings and abstracts presented at scientific meetings. Journal articles are listed on the <a href="index.html#publications">main page</a>.</p>
+    <div class="jump"><a href="#proceedings">Conference proceedings (9)</a><a href="#abstracts">Abstracts (39)</a></div>
+  </div>
+</div>
+
+<!-- CONFERENCE PROCEEDINGS -->
+<section id="proceedings">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Peer-reviewed</div>
+      <h2>Conference proceedings <span class="count">(9)</span></h2>
+    </div>
+    <div class="pub-tools"><input id="pubsearch" type="search" placeholder="Search proceedings and abstracts by title, author, meeting or year…" aria-label="Search conference papers and abstracts"></div>
+    <ol class="pubs">
+      <li><span class="y">2016</span><span class="t">A non-linear mapping algorithm shaping the control policy of a bidirectional brain-machine interface.</span> Boi F., Semprini M., <mark>Vato A.</mark><span class="venue"><em>Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2016), Orlando, FL, USA.</em></span></li>
+      <li><span class="y">2016</span><span class="t">A study on the effect of multisensory stimulation in behaving rats.</span> Semprini M., Boi F., Tucci V., <mark>Vato A.</mark><span class="venue"><em>Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2016), Orlando, FL, USA.</em></span></li>
+      <li><span class="y">2015</span><span class="t">A bidirectional brain-machine interface connecting alert rodents to a dynamical system.</span> Boi F., Semprini M., Mussa-Ivaldi F.A., Panzeri S., <mark>Vato A.</mark><span class="venue"><em>Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2015), 51–54, Milan, Italy.</em></span></li>
+      <li><span class="y">2015</span><span class="t">A modular configurable system for closed-loop bidirectional brain-machine interfaces.</span> Boi F., Diotalevi F., Stefanini F., Indiveri G., Bartolozzi C., <mark>Vato A.</mark><span class="venue"><em>7th International IEEE/EMBS Conference on Neural Engineering (NER 2015), 198–201, Montpellier, France.</em> <a href="https://doi.org/10.1109/NER.2015.7146594" target="_blank" rel="noopener">Link</a></span></li>
+      <li><span class="y">2013</span><span class="t">A compact wireless multi-channel system for real-time intracortical microstimulation of behaving rodents.</span> Angotzi G.N., Boi F., Zordan S., <mark>Vato A.</mark><span class="venue"><em>International IEEE/EMBS Conference on Neural Engineering (NER 2013), 1009–1012, San Diego, CA, USA.</em></span></li>
+      <li><span class="y">2012</span><span class="t">A parametric study of intracortical microstimulation in behaving rats for the development of artificial sensory channels.</span> Semprini M., Bennicelli L., <mark>Vato A.</mark><span class="venue"><em>Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2012), 799–802, San Diego, CA, USA.</em></span></li>
+      <li><span class="y">2011</span><span class="t">Dynamic brain-machine interface: A novel paradigm for bidirectional interaction between brains and dynamical systems.</span> Szymanski F.D., Semprini M., Mussa-Ivaldi F.A., Fadiga L., Panzeri S., <mark>Vato A.</mark><span class="venue"><em>Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2011), 4592–4595, Boston, MA, USA.</em></span></li>
+      <li><span class="y">2003</span><span class="t">Modulating neural networks dynamics: multi-site electrical stimulation of in-vitro cortical neurons coupled to MEA devices.</span> <mark>Vato A.</mark>, Bonzano L., Chiappalone M., Novellino A., Tedesco M.B., Bove M., Martinoia S.<span class="venue"><em>1st International IEEE/EMBS Conference on Neural Engineering (NER 2003), Capri Island, Italy.</em></span></li>
+      <li><span class="y">2001</span><span class="t">Burst analysis of chemically stimulated spinal cord neuronal networks cultured on microelectrode arrays.</span> Grattarola M., Chiappalone M., Davide F., Martinoia S., Tedesco M.B., Rosso N., <mark>Vato A.</mark><span class="venue"><em>23rd Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2001), Istanbul, Turkey.</em></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ABSTRACTS -->
+<section id="abstracts" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Scientific meetings</div>
+      <h2>Abstracts <span class="count">(39)</span></h2>
+    </div>
+    <ol class="pubs">
+      <li><span class="y">2025</span><span class="t">Investigating the role of visual feedback in enhancing upper-limb motor performance during imagery training.</span> Syed S., Mongiardini E., Agaronyan A., Mattia D., Cincotti F., Colamarino E., <mark>Vato A.</mark><span class="venue"><em>Neural Interfaces 2025.</em></span></li>
+      <li><span class="y">2025</span><span class="t">Unlocking neural patterns: A graph neural network model to classify and analyze EEG connectivity in Parkinson’s disease.</span> Agaronyan A., Putzolu M., Avanzino L., Pelosin E., Anwar S., <mark>Vato A.</mark><span class="venue"><em>BCI Society Annual Meeting 2025.</em></span></li>
+      <li><span class="y">2021</span><span class="t">Short-term and long-term effects of weak electrical stimulation of sensorimotor cortex on soleus H-reflex in rats.</span> Chen Y., Chen X.Y., Wang Y., Chen L., Pu X.Y., Fake T., <mark>Vato A.</mark>, Carp J.S., Wolpaw J.R.<span class="venue"><em>Society for Neuroscience 2021.</em></span></li>
+      <li><span class="y">2021</span><span class="t">Electrocortical stimulation (ECS) of rat sensorimotor cortex (SMC) may regulate glutamate ionotropic AMPA receptors and their associated mRNA in spinal cord motoneurons.</span> Herron B.J., Wang Y., Chen X.Y., Chen Y., <mark>Vato A.</mark>, Chen L., Carp J.S., Wolpaw J.R.<span class="venue"><em>Society for Neuroscience 2021.</em></span></li>
+      <li><span class="y">2021</span><span class="t">Electrocortical stimulation (ECS) of sensorimotor cortex (SMC) in rats decreases expression of G-protein-coupled inwardly rectifying potassium channel 2 (GIRK2) in spinal cord motoneurons.</span> Wang Y., Herron B.J., Chen Y., Chen X.Y., Fake T., Carp J.S., <mark>Vato A.</mark>, Wolpaw J.R.<span class="venue"><em>Society for Neuroscience 2021.</em></span></li>
+      <li><span class="y">2021</span><span class="t">Design and implementation of training and dissemination at the National Center for Adaptive Neurotechnologies (NCAN).</span> Hahn D., Brunner B., Thompson A.K., Carp J.S., <mark>Vato A.</mark>, Vaughan J.R., Wolpaw J.R.<span class="venue"><em>Society for Neuroscience 2021.</em></span></li>
+      <li><span class="y">2021</span><span class="t">Electro-cortical stimulation increases Gad1 transcription of ventral spinal cord GABAergic interneurons but does not change Gabbr1 expression of soleus motoneuron.</span> Wang Y., Herron B., Chen Y., Chen X.Y., Carp J.S., <mark>Vato A.</mark>, Fake T., Wolpaw J.<span class="venue"><em>Society for Neuroscience, Global Connectome.</em></span></li>
+      <li><span class="y">2021</span><span class="t">H-reflex up- versus down-conditioning effects on NMDA receptor 1, protein kinase C, and potassium-chloride cotransporter activation in soleus motoneurons of spinal cord-injured rats.</span> Carp J.S., Wang Y., Chen Y., Chen X.Y., Herron B., <mark>Vato A.</mark>, Wolpaw J.<span class="venue"><em>Society for Neuroscience, Global Connectome.</em></span></li>
+      <li><span class="y">2019</span><span class="t">Passive functional mapping of eloquent cortex using stereo-electroencephalography (SEEG).</span> <mark>Vato A.</mark>, Li G., Jiang S., Zhang D., Chen L., Raviv N., Schalk G.<span class="venue"><em>Society for Neuroscience, Chicago, IL, USA.</em></span></li>
+      <li><span class="y">2017</span><span class="t">Amplitude bias in low-frequency oscillatory activity: Experimental evidence and implications.</span> <mark>Vato A.</mark>, Schalk G.<span class="venue"><em>Society for Neuroscience, Washington, DC, USA.</em></span></li>
+      <li><span class="y">2015</span><span class="t">Experimental paradigm for exploring the dynamical properties of a bidirectional brain-machine interface based on force fields.</span> Semprini M., Boi F., Mussa-Ivaldi F.A., Panzeri S., <mark>Vato A.</mark><span class="venue"><em>Society for Neuroscience, Chicago, IL, USA.</em></span></li>
+      <li><span class="y">2012</span><span class="t">A bidirectional BMI algorithm based on decoding artificial sensory information that reaches the motor cortex.</span> <mark>Vato A.</mark>, Szymanski F.D., Semprini M., Mussa-Ivaldi F.A., Panzeri S.<span class="venue"><em>Research in Encoding and Decoding of Neural Ensembles, Santorini, Greece.</em></span></li>
+      <li><span class="y">2012</span><span class="t">Algorithms for shaping the dynamics of a bidirectional neural interface.</span> Semprini M., Szymanski F.D., Grussu F., Mussa-Ivaldi F.A., Panzeri S., <mark>Vato A.</mark><span class="venue"><em>22nd Annual Conference of the Society for the Neural Control of Movement, Venice, Italy.</em></span></li>
+      <li><span class="y">2012</span><span class="t">Ppy-CNTs coating increases the sensitivity of extracellular neuronal recordings in vivo.</span> Maggiolini E., Ansaldo A., Castagnola E., Mazzoni A., Angotzi G., Semprini M., <mark>Vato A.</mark>, Bonfanti A., Zambra G., Spinelli A., Panzeri S., Ricci D., Fadiga L.<span class="venue"><em>Society for Neuroscience, New Orleans, LA, USA.</em></span></li>
+      <li><span class="y">2011</span><span class="t">Electrochemical and electrophysiological performance of carbon nanotube-based coatings on neural probes.</span> Castagnola E., Ansaldo A., Maggiolini E., <mark>Vato A.</mark>, Fadiga L., Ricci D.<span class="venue"><em>220th ECS Meeting and Electrochemical Energy Summit, Boston, MA, USA.</em></span></li>
+      <li><span class="y">2011</span><span class="t">Carbon nanotubes coatings: a new strategy to improve the quality of chronic neuro-implants over time?</span> Maggiolini E., Castagnola E., Ansaldo A., <mark>Vato A.</mark>, Fadiga L., Ricci D.<span class="venue"><em>European Materials Research Society Spring Meeting, Nice, France.</em></span></li>
+      <li><span class="y">2010</span><span class="t">A parametric study of information transfer between stimulating and recording electrodes in a closed loop brain-machine interface.</span> Semprini M., Maggiolini E., Panzeri S., Mussa-Ivaldi F.A., Fadiga L., <mark>Vato A.</mark><span class="venue"><em>Research in Encoding and Decoding of Neural Ensembles, Santorini, Greece.</em></span></li>
+      <li><span class="y">2010</span><span class="t">A study of how to optimally transfer information between stimulating and recording electrodes in a closed-loop brain-machine interface.</span> Semprini M., Szymanski F., Maggiolini E., Mussa-Ivaldi F.A., Fadiga L., Panzeri S., <mark>Vato A.</mark><span class="venue"><em>Society for Neuroscience, San Diego, CA, USA.</em></span></li>
+      <li><span class="y">2010</span><span class="t">Dynamic shaping: A new paradigm for bidirectional brain-machine interfaces.</span> <mark>Vato A.</mark>, Semprini M., Maggiolini E., Fadiga L., Panzeri S., Mussa-Ivaldi F.A.<span class="venue"><em>Society for Neuroscience, San Diego, CA, USA.</em></span></li>
+      <li><span class="y">2010</span><span class="t">Microelectrode for brain machine interface applications: can carbon nanotubes provide an ideal solution?</span> Castagnola E., Ansaldo A., Maggiolini E., Baranauskas G., <mark>Vato A.</mark>, Panzeri S., Fadiga L., Ricci D.<span class="venue"><em>Society for Neuroscience, San Diego, CA, USA.</em></span></li>
+      <li><span class="y">2010</span><span class="t">A wireless microsystem with digital data compression for neural signal recording.</span> Bonfanti A., Zambra G., Baranauskas G., Angotzi G.N., Maggiolini E., Semprini M., <mark>Vato A.</mark>, Spinelli S., Lacaita A.L.<span class="venue"><em>36th International Conference on Micro and Nano Engineering (MNE 2010), Genoa, Italy.</em></span></li>
+      <li><span class="y">2010</span><span class="t">The design of high-quality compact integrated multichannel systems for multi-unit recording from small laboratory animals.</span> Baranauskas G., Bonfanti A., Zambra G., Angotzi G.N., Maggiolini E., Semprini M., <mark>Vato A.</mark>, Spinelli A.S.<span class="venue"><em>Society for Neuroscience, Chicago, IL, USA.</em></span></li>
+      <li><span class="y">2009</span><span class="t">A compact 8-channel system for multi-unit recordings with an autoclavable headstage developed for human brain tumor boundary detection.</span> Bonfanti A., Zambra G., Borghi T., Spinelli A.S., Angotzi G.N., Baranauskas G., Maggiolini E., Semprini M., <mark>Vato A.</mark>, Oliynyk A., Torazza D., Budai R., Skrap M., Tomasino B., Fadiga L.<span class="venue"><em>Society for Neuroscience, Chicago, IL, USA.</em></span></li>
+      <li><span class="y">2009</span><span class="t">A parametric study of intracortical microstimulation of the somatosensory cortex in behaving rodents.</span> Semprini M., Maggiolini E., Bennicelli L., <mark>Vato A.</mark><span class="venue"><em>Society for Neuroscience, Chicago, IL, USA.</em></span></li>
+      <li><span class="y">2007</span><span class="t">Cortical stimulation for artificial proprioception: A preliminary study in behaving rats.</span> <mark>Vato A.</mark>, Mussa-Ivaldi F.A.<span class="venue"><em>Society for Neuroscience, San Diego, CA, USA.</em></span></li>
+      <li><span class="y">2006</span><span class="t">Training rodents to manipulate.</span> <mark>Vato A.</mark>, Mussa-Ivaldi F.A.<span class="venue"><em>Society for Neuroscience, Atlanta, GA, USA.</em></span></li>
+      <li><span class="y">2006</span><span class="t">Plastic changes in cortical networks coupled to micro electrode arrays.</span> Martinoia S., Chiappalone M., Massobrio P., Tedesco M., <mark>Vato A.</mark><span class="venue"><em>5th Forum of European Neuroscience, Vienna, Austria.</em></span></li>
+      <li><span class="y">2005</span><span class="t">Training brain-machine interface systems by controlled plasticity.</span> Kositsky M., Chiappalone M., <mark>Vato A.</mark>, Rebesco J., Alford S.T., Mussa-Ivaldi F.A.<span class="venue"><em>Society for Neuroscience, Washington, DC, USA.</em></span></li>
+      <li><span class="y">2005</span><span class="t">Clustered microelectrode arrays promote selective activity patterns in networks of cortical neurons.</span> Martinoia S., <mark>Vato A.</mark>, Chiappalone M., Tedesco M., Berdondini L., Koudelka-Hep M.<span class="venue"><em>Society for Neuroscience, Washington, DC, USA.</em></span></li>
+      <li><span class="y">2005</span><span class="t">Spontaneous and evoked activity in cortical neuronal networks coupled to cluster microelectrode arrays.</span> <mark>Vato A.</mark>, Berdondini L., Koudelka-Hep M., Chiappalone M., Tedesco M., Martinoia S.<span class="venue"><em>National Congress of the Italian Society of Neuroscience and Joint Italian-Swedish Neuroscience Meeting, Ischia, Naples, Italy.</em></span></li>
+      <li><span class="y">2005</span><span class="t">A bi-directional neuro-robotic interface: adaptive properties and distributed synaptic changes in in-vitro neocortical cultures.</span> Chiappalone M., Novellino A., Massobrio P., Tedesco M., <mark>Vato A.</mark>, Martinoia S.<span class="venue"><em>National Congress of the Italian Society of Neuroscience and Joint Italian-Swedish Neuroscience Meeting, Ischia, Naples, Italy.</em></span></li>
+      <li><span class="y">2005</span><span class="t">Employing neural potentiation mechanisms within a brain-machine interface system.</span> Kositsky M., Chiappalone M., <mark>Vato A.</mark>, Rebesco J.M., Alford S.T., Mussa-Ivaldi F.A.<span class="venue"><em>Computational Neuroscience Meeting (CNS 2005), Madison, WI, USA.</em></span></li>
+      <li><span class="y">2004</span><span class="t">Modulation of rhythmic activity in networks of cortical neurons during development.</span> Chiappalone M., Bove M., <mark>Vato A.</mark>, Tedesco M., Martinoia S.<span class="venue"><em>4th International Meeting on Substrate-Integrated Microelectrode Arrays (SIMEA 2004), Reutlingen, Germany.</em></span></li>
+      <li><span class="y">2004</span><span class="t">Analysis of the bursting behavior in developing neural networks.</span> Chiappalone M., Novellino A., <mark>Vato A.</mark>, Martinoia S., Vajda I., van Pelt J.<span class="venue"><em>2nd International Symposium on Measurement, Analysis and Modeling of Human Functions, Genoa, Italy.</em></span></li>
+      <li><span class="y">2003</span><span class="t">Analysis of activity patterns induced by electrical stimulation of cortical networks cultured on microelectrode arrays.</span> Martinoia S., Chiappalone M., <mark>Vato A.</mark>, Bove M.<span class="venue"><em>3rd International Conference on Substrate-Integrated Microelectrodes (SIMEA 2003), Denton, TX, USA.</em></span></li>
+      <li><span class="y">2003</span><span class="t">Software tools for data analysis and acquisition from a multichannel system based on microelectrode arrays for electrophysiological measurements.</span> Verreschi G., Novellino A., <mark>Vato A.</mark>, Martinoia S.<span class="venue"><em>8th National Conference on Sensors and Microsystems, Trento, Italy.</em></span></li>
+      <li><span class="y">2002</span><span class="t">Electrical stimulation can induce changes in dynamics of a spinal cord neuronal network cultured on microelectrode arrays.</span> Novellino A., Chiappalone M., <mark>Vato A.</mark>, Bove M., Martinoia S., Grattarola M.<span class="venue"><em>11th Annual Computational Neuroscience Meeting (CNS 2002), Chicago, IL, USA.</em></span></li>
+      <li><span class="y">2002</span><span class="t">Analysis of electrically stimulated spinal cord neuronal networks cultured on microelectrode arrays.</span> <mark>Vato A.</mark>, Chiappalone M., Novellino A., Bove M., Martinoia S., Grattarola M.<span class="venue"><em>4th International Workshop on Biosignal Interpretation, Como, Italy.</em></span></li>
+      <li><span class="y">2001</span><span class="t">Neuroengineering: Bioartificial networks of real neurons.</span> Chiappalone M., Grattarola M., Pisciotta M., Tedesco M.T., <mark>Vato A.</mark>, Davide F.A.<span class="venue"><em>Electroactive Polymers and Biosystems: New Directions in Electroactive Polymer Materials for Biomimetic and Interactive Processes, Il Ciocco, Lucca, Italy.</em></span></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="cua-logo" href="https://www.catholic.edu/" target="_blank" rel="noopener"><img src="images/cua-logo-horizontal.png" alt="The Catholic University of America"></a>
+        <h4>BCIRehab Lab</h4>
+        <p>The BCIRehab Lab at The Catholic University of America develops brain-computer interfaces to help people recover motor function.</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html#about">About</a></li><li><a href="index.html#news">News</a></li><li><a href="index.html#team">Team</a></li>
+          <li><a href="index.html#publications">Publications</a></li><li><a href="index.html#resources">Resources</a></li><li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul>
+          <li><a href="https://engineering.catholic.edu/biomedical/" target="_blank" rel="noopener">CUA Biomedical Engineering</a></li>
+          <li><a href="https://github.com/BCIRehabLab/main" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:vato@cua.edu">vato@cua.edu</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">© <span id="yr"></span> Brain-Computer Interfaces for Rehabilitation Laboratory · The Catholic University of America</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const q = document.getElementById('pubsearch');
+  q.addEventListener('input', () => {
+    const v = q.value.toLowerCase().trim();
+    document.querySelectorAll('.pubs li').forEach(li => {
+      li.style.display = !v || li.textContent.toLowerCase().includes(v) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>
